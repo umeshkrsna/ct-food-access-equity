@@ -1,0 +1,10 @@
+{
+  "geography": "CT-legacy-counties-2010-tracts",
+  "rate_units": "percent",
+  "preparation_notes": "REPLACE with extraction, geographic crosswalk if any, and reference-year compatibility decisions",
+  "sources": [
+    {"file":"food_access_research_atlas.csv","year":"REPLACE","url":"REPLACE"},
+    {"file":"map_the_meal_gap.csv","year":"REPLACE","url":"REPLACE"},
+    {"file":"acs_ct_demographics.csv","year":"REPLACE","url":"REPLACE"}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "executed": "2026-12-12",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tests_passed": 12,
+  "runs": [
+    {
+      "command": "python pipeline.py --demo",
+      "exit_code": 0,
+      "output": "Built 96 tracts / 8 counties; mode=synthetic-demo\n"
+    },
+    {
+      "command": "python build_dashboard.py",
+      "exit_code": 0,
+      "output": "Built docs\\index.html (synthetic-demo)\n"
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "output": "Built C:\\Users\\Umesh\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{492ce7b9-e45e-4ba0-b0fb-f2103e1fb1df}\\Temp\\tmp0csa0218\\index.html (synthetic-demo)\ntest_binary_flag_rejected (test_pipeline.PipelineTests.test_binary_flag_rejected) ... ok\ntest_deterministic_demo (test_pipeline.PipelineTests.test_deterministic_demo) ... ok\ntest_duplicate_tract_rejected (test_pipeline.PipelineTests.test_duplicate_tract_rejected) ... ok\ntest_embed_cannot_close_script (test_pipeline.PipelineTests.test_embed_cannot_close_script) ... ok\ntest_evidence_outputs (test_pipeline.PipelineTests.test_evidence_outputs) ... ok\ntest_invalid_and_nonfinite_rejected (test_pipeline.PipelineTests.test_invalid_and_nonfinite_rejected) ... ok\ntest_leading_zero (test_pipeline.PipelineTests.test_leading_zero) ... ok\ntest_missing_join_rejected (test_pipeline.PipelineTests.test_missing_join_rejected) ... ok\ntest_missing_real_input_never_falls_back (test_pipeline.PipelineTests.test_missing_real_input_never_falls_back) ... ok\ntest_new_geography_rejected (test_pipeline.PipelineTests.test_new_geography_rejected) ... ok\ntest_supplied_mode_records_hashes (test_pipeline.PipelineTests.test_supplied_mode_records_hashes) ... ok\ntest_weighted_calculation (test_pipeline.PipelineTests.test_weighted_calculation) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.127s\n\nOK\n"
+    },
+    {
+      "command": "python -m compileall -q .",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "sha256": {
+    "build_dashboard.py": "c5cebe395f2cb80135817df2efc6241330e413101dbfe0e4b60829987616806f",
+    "pipeline.py": "41d06ea326dc00156af290b61faacd330bd8d97487f36cd9d933199c01db3bee",
+    "dashboard/app.js": "2dceabeb81613a34d92cf3cd9b298ea413c0f56f5f279c4383c64c9ada4f0789",
+    "dashboard/style.css": "916e09893da5d4e3fba7357ffc873ad7b3e58409da769972a7fe2c6fc53b86f7",
+    "dashboard/template.html": "8b3b792ffeab36085a731ac9db20b8fed8dbca5c8c2d838208be64b0874c8000",
+    "data/manifest.example.json": "d20586a23d6e0f466c61d05a27a9f752edf337954d51a75c15ea0af38a14809b",
+    "docs/index.html": "c26b9a8749e4a03b84beb44798a2e8385937e68a46ccab437523f89521e55385",
+    "evidence/browser-qa.json": "b8a4fac40c91b339866754c632a89f1017038731b582f5436fac68f9d7275f16",
+    "legacy/pipeline_v1.py": "26ccf31ce0e0facd6844d45f3ba4450a8d3d4d1d60dc37c05792406115b1d35d",
+    "output/counties.csv": "d2f6e0490581521e1dd3e3c6470b6274e499abdd7ca01e844ac03b25ec3095eb",
+    "output/dashboard.json": "4f1e34fe911e2d6ec4b574408261535aa34277b59bc60cbd1933a386785e0700",
+    "output/income_groups.csv": "f0b0044b789ea09dc07e5fc1f37ecccfcf88fc7512a25b8b4382655a470d091a",
+    "output/provenance.json": "465d5e1ee9d03cc7d4dd5b894701813530d8772ba4c0d1d970f7269059a30c67",
+    "output/tracts.csv": "6b8579aafa733a90f210e08b28d05466fe1935d5a83f2be78789e666a9b1f01b",
+    "tests/test_pipeline.py": "2afb9072cf5e5afbc479ccdf9d9f2c7e6fcca44252ce5397b539516da636f413"
+  },
+  "boundary": "Demonstration and software checks only; no original historical artifacts, user studies, or stakeholder outcomes inferred."
+}

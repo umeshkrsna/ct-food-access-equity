@@ -1,0 +1,9 @@
+county_fips,county_name,n_tracts,population,lila_tract_pct,population_in_lila_tracts_pct,population_weighted_mean_tract_income,poverty_pct,food_insecurity_rate,pct_no_vehicle,pct_snap_recipients
+09001,Fairfield,12,38820,33.333,34.794,63226.78,13.478,14.0,4.5,9.4
+09003,Hartford,12,35004,8.333,7.188,69851.65,20.228,16.1,15.1,18.8
+09005,Litchfield,12,40512,25.0,22.786,75196.41,16.498,9.3,13.0,19.2
+09007,Middlesex,12,49364,8.333,11.687,70699.55,19.959,17.5,19.8,9.2
+09009,New Haven,12,40048,16.667,17.477,79691.68,14.9,9.3,13.7,16.7
+09011,New London,12,36437,33.333,37.004,57551.8,20.652,11.5,19.5,5.9
+09013,Tolland,12,44026,16.667,13.778,69132.46,10.79,9.1,7.9,5.9
+09015,Windham,12,38776,25.0,31.556,67519.08,20.112,18.0,5.3,8.4

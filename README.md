@@ -1,71 +1,55 @@
 # Connecticut Food Access Equity Dashboard
 
-A Python workflow for preparing Connecticut food-access data for visualization in Tableau.
+A runnable Python analysis and interactive browser dashboard for exploring food access, income, and transportation. The December 2026 rebuild adds validation, explicit provenance, reproducible exports, and a complete dashboard to the earlier pipeline.
 
-## What is in this repository
+![Dashboard preview — synthetic demonstration](evidence/dashboard-desktop.jpg)
 
-- [pipeline.py](pipeline.py): loading, cleaning, geographic aggregation, merging, descriptive comparisons, and CSV export.
-- [requirements.txt](requirements.txt): Python dependencies.
+## Open or run
 
-A Tableau workbook, published dashboard, original source CSVs, and measured stakeholder outcomes are not included in the current repository.
+Download [docs/index.html](docs/index.html) and open it in a browser. Everything is embedded; no server, account, CDN, or API key is needed. GitHub's file view displays source; download the file to use the dashboard.
 
-## Run
+Rebuild with Python 3.10 or newer. No packages are required:
 
 ```bash
-git clone https://github.com/umeshkrsna/ct-food-access-equity.git
-cd ct-food-access-equity
-pip install -r requirements.txt
-python pipeline.py
+python pipeline.py --demo
+python build_dashboard.py
+python -m unittest discover -s tests -v
 ```
 
-## Real data and demonstration data
+The dashboard offers county and metric filters, county rankings, income/access comparison, income-group summaries, exact-value tables, and a CSV download for the selection. It works on desktop and mobile. The explanatory table accompanies the chart for keyboard and screen-reader access.
 
-The loader checks these paths independently:
+## Data status
 
-| Input | Expected file |
+**The committed dashboard uses 96 synthetic tracts in eight legacy counties, generated with seed 42. These are not actual Connecticut measurements, actual Census tract identifiers, or evidence of stakeholder impact.** Food-insecurity and transport percentages are synthetic too. The original source files and Tableau workbook were not supplied. This is a browser dashboard, not a claimed Tableau workbook.
+
+Real input mode never substitutes synthetic records. See [data/README.md](data/README.md), [data/manifest.example.json](data/manifest.example.json), and [methodology](METHODOLOGY.md).
+
+```bash
+python pipeline.py --data-dir data/real --manifest data/real/manifest.json --out output-real
+python build_dashboard.py --input output-real/dashboard.json --out dashboard-real.html
+```
+
+## Evidence you can inspect
+
+| Artifact | Purpose |
 | --- | --- |
-| USDA ERS Food Access Research Atlas | `data/food_access_research_atlas.csv` |
-| Feeding America Map the Meal Gap | `data/map_the_meal_gap.csv` |
-| ACS demographic data | `data/acs_ct_demographics.csv` |
+| [Dashboard](docs/index.html) | Complete interactive application; download to open |
+| [County CSV](output/counties.csv) | Dashboard-ready data; also importable into Tableau or Power BI |
+| [Tract CSV](output/tracts.csv) | Reproducible cleaned demonstration records |
+| [Income groups](output/income_groups.csv) | Derived descriptive comparison |
+| [Provenance](output/provenance.json) | Demonstration status, seed, and declared geography |
+| [Unit tests](tests/test_pipeline.py) | Duplicates, missing joins, numeric bounds, weighting, geographic mismatch |
+| [Browser checks](evidence/browser-qa.json) | Recorded filter, export, and responsive checks |
+| [Evidence run](evidence/run.json) | Actual test results, commands, output hashes, environment |
 
-**If a file is missing, that input is replaced with synthetic demonstration data.** A run can therefore mix real and synthetic inputs. The synthetic USDA generator creates 10,847 records; this is a demonstration size, not a verified count of Connecticut census tracts.
+## What changed from v1
 
-Source references:
-- [USDA ERS](https://www.ers.usda.gov/data-products/food-access-research-atlas/)
-- [Feeding America](https://map.feedingamerica.org/)
-- [U.S. Census Bureau](https://data.census.gov/)
+The previous implementation is preserved at [legacy/pipeline_v1.py](legacy/pipeline_v1.py) for reference. The new entry point removes silent real/synthetic mixing and hard-coded racial insecurity statistics; distinguishes tract shares from population shares; names weighted income correctly; and rejects unsupported geography, malformed numbers, duplicate IDs, and incomplete county joins.
 
-The input adapters expect the column names used in the script. Downloaded source files may need preparation before they match this schema.
+## Free hosting
 
-## Workflow
+The standalone dashboard is ready for GitHub Pages: repository **Settings → Pages → Deploy from a branch → main → /docs**. This commit prepares the dashboard; it does not enable Pages or claim a live URL. Check `docs/index.html` after rebuilding before replacing a published copy.
 
-1. Load each CSV or its synthetic fallback.
-2. Normalize geographic identifiers and numeric columns.
-3. Fill missing income values using county medians and assign income quintiles.
-4. Aggregate tract-level inputs to county-level summaries.
-5. Merge county food-insecurity measures and demographic fields.
-6. Produce descriptive demographic comparisons.
-7. Write the output CSVs.
+## Interpretation
 
-## Outputs
-
-| File | Content |
-| --- | --- |
-| `output/ct_food_insecurity_cleaned.csv` | Cleaned tract-level records |
-| `output/ct_county_summary.csv` | County-level merged table |
-| `output/ct_equity_gaps.csv` | Demographic comparison table |
-
-## Interpretation limits
-
-- The county food-insecurity percentages in the synthetic generator are hard-coded demonstration values. They are not verified findings from a source-data run.
-- `step6_equity` assigns `insecurity_rate_pct` from a hard-coded dictionary, even when real input CSVs are present. These values must not be presented as estimated household rates or adjusted statistical findings.
-- The demographic tract selection uses a 25% threshold. That does not establish a majority population.
-- The field named `weighted_median_income` is calculated using a weighted mean of input income values; it is not a statistical weighted median.
-- The current code does not fit a model that controls for county or establish causality.
-- County/geographic definitions and dataset vintages should be reconciled before a real-data analysis is published.
-
-The previous README's numerical findings and adjusted equity-gap claim are not retained as verified results.
-
-## Portfolio
-
-The project demonstrates data preparation, geographic information design, and an intended Tableau storytelling workflow. Add the actual workbook or published dashboard and a source-data provenance record before making dashboard-result claims.
+This work demonstrates analytical engineering and information design. LILA is an area-level flag; it does not diagnose any household. Cross-sectional plots establish no causal relationship. Validate geography and reference years before using source data for a real decision. No clinical, customer, or policy outcomes are asserted.
